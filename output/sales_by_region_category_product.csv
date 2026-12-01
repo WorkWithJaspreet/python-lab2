@@ -1,0 +1,15 @@
+region,category,product,total_revenue,avg_quantity,orders
+East,Electronics,Phone,80000.0,4.0,1
+East,Furniture,Chair,14000.0,4.0,1
+East,Furniture,Desk,16000.0,2.0,1
+East,Stationery,Stapler,1136.0,8.0,1
+North,Electronics,Laptop,315000.0,3.5,2
+North,Electronics,Phone,80000.0,4.0,1
+North,Furniture,Desk,8000.0,1.0,1
+North,Stationery,Stapler,1420.0,10.0,1
+South,Electronics,Laptop,135000.0,3.0,1
+South,Electronics,Phone,100000.0,5.0,1
+South,Stationery,Notebook,2400.0,40.0,1
+West,Electronics,Laptop,90000.0,2.0,1
+West,Furniture,Chair,21000.0,6.0,1
+West,Stationery,Notebook,1500.0,25.0,1

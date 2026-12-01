@@ -1,0 +1,21 @@
+============================================================
+DATA QUALITY REPORT - Students
+============================================================
+Rows before / after     : 21 / 19
+Missing values          : maths=1, english=1, city=1
+Duplicate rows removed  : 2
+Invalid values          : 1 (treated as missing)
+Same ID, different data : 115 (first row kept)
+Fixes applied           : numeric filled with median (3), text filled with 'Unknown' (1)
+============================================================
+
+============================================================
+DATA QUALITY REPORT - Sales
+============================================================
+Rows before / after     : 16 / 15
+Missing values          : quantity=1
+Duplicate rows removed  : 1
+Invalid values          : 1 (treated as missing)
+Same ID, different data : none (first row kept)
+Fixes applied           : numeric filled with median (2), text filled with 'Unknown' (0)
+============================================================

@@ -1,0 +1,33 @@
+============================================================
+SALES SUMMARY REPORT (2026-11-28)
+============================================================
+Total orders        : 15
+Total revenue       : 865,456.00
+Average order value : 57,697.07
+
+-- Revenue by Region --
+region
+North    404420.0
+South    237400.0
+West     112500.0
+East     111136.0
+
+-- Revenue by Category --
+category
+Electronics    800000.0
+Furniture       59000.0
+Stationery       6456.0
+
+-- Monthly Trend --
+month
+2026-03    235000.0
+2026-04     38420.0
+2026-05    172400.0
+2026-06    157000.0
+2026-07     82636.0
+2026-08    180000.0
+
+Best product  : Laptop (540,000.00)
+Worst product : Stapler (2,556.00)
+Best month    : 2026-03
+============================================================
