@@ -15,66 +15,10 @@ GRADE_LABELS = ["F", "E", "D", "C", "B", "A", "A+"]
 DATA_DIR = "data"
 OUT_DIR = "output"
 
-def sample_students():
-    """Student records as a list of dicts."""
-    rows = [
-        (101, "Asha Rao", "CSE", "F", 92, 88, 79, 95.0, "Pune"),
-        (102, "Ravi Kumar", "ECE", "M", 67, 72, None, 81.5, "Delhi"),
-        (103, "Meena Iyer", "CSE", "F", 45, 52, 58, 60.0, "Chennai"),
-        (101, "Asha Rao", "CSE", "F", 92, 88, 79, 95.0, "Pune"),
-        (104, "Sameer Khan", "MECH", "M", None, 66, 70, 74.0, "Delhi"),
-        (105, "Priya Nair", "ECE", "F", 78, 81, 85, 90.0, "Kochi"),
-        (106, "Arjun Mehta", "MECH", "M", 55, 49, 61, 70.0, "Mumbai"),
-        (107, "Kiran Das", "CSE", "M", 88, 91, 85, 88.0, "Kolkata"),
-        (108, "Sana Shaikh", "ECE", "F", 34, 40, 52, 68.0, "Pune"),
-        (109, "Rohit Verma", "MECH", "M", 72, 65, 68, 85.0, "Delhi"),
-        (110, "Neha Singh", "CSE", "F", 85, 90, 82, 79.5, None),
-        (111, "Vikram Joshi", "ECE", "M", 105, 70, 66, 77.0, "Pune"),
-        (112, "Divya Rao", "cse", "F", 76, 80, 74, 92.0, "Chennai"),
-        (113, "Imran Ali", "MECH", "M", 60, 58, 63, 72.0, "Mumbai"),
-        (114, "Tara Menon", "ECE", "F", 69, 74, 71, 83.0, " Kochi "),
-        (115, "Karan Patel", "CSE", "M", 81, 79, 88, 94.0, "Pune"),
-        (116, "Lata Pillai", "MECH", "F", 40, 38, 45, 65.0, "Chennai"),
-        (117, "Manoj Reddy", "ECE", "M", 90, 85, 92, 96.0, "Delhi"),
-        (118, "Isha Kapoor", "CSE", "F", 73, 77, 80, 89.0, "Delhi"),
-        (119, "Nikhil Roy", "MECH", "M", 62, 70, 59, 81.0, "Kolkata"),
-        (115, "Karan Patel", "CSE", "M", 55, 79, 88, 94.0, "Pune"),
-    ]
-    cols = ["student_id", "name", "department", "gender", "maths", "science",
-            "english", "attendance_pct", "city"]
-    return [dict(zip(cols, r)) for r in rows]
+STUDENTS_CSV = f"{DATA_DIR}/students_dirty.csv"
+SALES_CSV = f"{DATA_DIR}/sales_dirty.csv"
+DEPARTMENTS_CSV = f"{DATA_DIR}/departments.csv"
 
-def sample_sales():
-    """Sales records as a list of dicts."""
-    rows = [
-        (5001, "Laptop", "Electronics", "North", 3, 45000.0, "2026-03-14"),
-        (5002, "Phone", "Electronics", "South", 5, 20000.0, "2026-03-20"),
-        (5003, "Desk", "Furniture", "East", 2, 8000.0, "2026-04-02"),
-        (5004, "Chair", "Furniture", "West", 6, 3500.0, "2026-04-11"),
-        (5005, "Stapler", "Stationery", "North", 10, 142.0, "2026-04-15"),
-        (5006, "Laptop", "Electronics", "West", 2, 45000.0, "2026-05-03"),
-        (5007, "Notebook", "Stationery", "South", 40, 60.0, "2026-05-09"),
-        (5008, "Phone", "Electronics", "East", 4, 20000.0, "2026-05-21"),
-        (5009, "Desk", "Furniture", "North", 1, 8000.0, "2026-06-01"),
-        (5009, "Desk", "Furniture", "North", 1, 8000.0, "2026-06-01"),
-        (5010, "Laptop", "Electronics", "South", 3, 45000.0, "2026-06-12"),
-        (5011, "Chair", "Furniture", "East", None, 3500.0, "2026-06-18"),
-        (5012, "Notebook", "Stationery", "West", 25, 60.0, "2026-07-04"),
-        (5013, "Phone", "Electronics", "North", -2, 20000.0, "2026-07-09"),
-        (5014, "Stapler", "Stationery", "East", 8, 142.0, "2026-07-15"),
-        (5015, "Laptop", "Electronics", "North", 4, 45000.0, "2026-08-02"),
-    ]
-    cols = ["order_id", "product", "category", "region", "quantity",
-            "unit_price", "order_date"]
-    return [dict(zip(cols, r)) for r in rows]
-
-def sample_departments():
-    """Department info table (used for merge)."""
-    return [
-        {"department": "CSE", "HOD": "Dr. Sharma", "building": "Block A"},
-        {"department": "ECE", "HOD": "Dr. Gupta", "building": "Block B"},
-        {"department": "MECH", "HOD": "Dr. Bose", "building": "Block C"},
-    ]
 
 def load_csv(path):
     """Read a csv file into a DataFrame, show a message if something is wrong."""
@@ -88,6 +32,7 @@ def load_csv(path):
         return None
     return df
 
+
 def show_overview(df, title):
     """Shape, columns, dtypes and first 5 rows."""
     print(f"\n--- {title} snapshot ---")
@@ -96,13 +41,15 @@ def show_overview(df, title):
     print(df.dtypes)
     print(df.head())
 
-def check_columns(df, required):
+
+def check_columns(df, required, name="DataFrame"):
     """Return True if all required columns are present."""
     missing = [c for c in required if c not in df.columns]
     if missing:
-        print("Missing columns:", missing)
+        print(f"[{name}] Missing columns:", missing)
         return False
     return True
+
 
 def count_frequency(items):
     """Count how many times each item appears (returns a dict)."""
@@ -111,9 +58,11 @@ def count_frequency(items):
         freq[item] = freq.get(item, 0) + 1
     return freq
 
+
 def unique_values(records, key):
     """Unique values of a key, as a set."""
     return {r[key] for r in records}
+
 
 def collections_demo(df):
     print("\n*** Quick Checks: Sets & Dicts ***")
@@ -134,10 +83,12 @@ def collections_demo(df):
     top3 = sorted(records, key=lambda r: r["total"], reverse=True)[:3]
     print("Top 3 totals:", [(r["name"], r["total"]) for r in top3])
 
+
 def missing_report(df):
     """Missing values per column (only the columns that have some)."""
     m = df.isna().sum()
     return m[m > 0]
+
 
 def clean_data(df, id_col, numeric_cols, text_cols, num_strategy=NUM_STRATEGY,
                text_strategy=TEXT_STRATEGY, valid_ranges=None, upper_cols=()):
@@ -145,9 +96,17 @@ def clean_data(df, id_col, numeric_cols, text_cols, num_strategy=NUM_STRATEGY,
     Clean a COPY of df (original is not changed).
     Returns the clean DataFrame and a dictionary with the cleaning log.
     """
-    log = {"rows_before": len(df), "invalid_flagged": 0, "missing_before": {},
-           "duplicates_removed": 0, "conflicts": [], "filled_numeric": 0,
-           "filled_text": 0, "num_strategy": num_strategy, "rows_after": len(df)}
+    log = {
+        "rows_before": len(df),
+        "invalid_flagged": 0,
+        "missing_before": {},
+        "duplicates_removed": 0,
+        "conflicts": [],
+        "filled_numeric": 0,
+        "filled_text": 0,
+        "num_strategy": num_strategy,
+        "rows_after": len(df),
+    }
     if df.empty:
         return df.copy(), log
 
@@ -191,6 +150,7 @@ def clean_data(df, id_col, numeric_cols, text_cols, num_strategy=NUM_STRATEGY,
     log["rows_after"] = len(df)
     return df.reset_index(drop=True), log
 
+
 def print_cleaning_summary(log):
     miss = ", ".join(f"{k}={v}" for k, v in log["missing_before"].items()) or "none"
     print("--- Cleanup Log ---")
@@ -203,6 +163,7 @@ def print_cleaning_summary(log):
     print(f"End rows       : {log['rows_after']}")
     print("-----------------")
 
+
 def assign_grades(df):
     """Add total, average, percentage, grade, result and rank columns."""
     df = df.copy()
@@ -210,11 +171,13 @@ def assign_grades(df):
     df["total"] = df[subs].sum(axis=1)
     df["average"] = df[subs].mean(axis=1).round(2)
     df["percentage"] = (df["total"] / (100 * len(subs)) * 100).round(2)
-    df["grade"] = pd.cut(df["percentage"], bins=list(GRADE_BINS),
-                         labels=GRADE_LABELS, right=False)
+    df["grade"] = pd.cut(
+        df["percentage"], bins=list(GRADE_BINS), labels=GRADE_LABELS, right=False
+    )
     df["result"] = df[subs].min(axis=1).apply(lambda m: "Pass" if m >= PASS_MARK else "Fail")
     df["rank"] = df["total"].rank(ascending=False, method="min").astype(int)
     return df
+
 
 def filter_data(df, condition, label, cols=None):
     """Apply a condition, print count and table. Works for students and sales."""
@@ -227,16 +190,24 @@ def filter_data(df, condition, label, cols=None):
         print((result[cols] if cols else result).to_string(index=False))
     return result
 
+
 def filtering_demo(df, sales):
     print("\n*** Filtering Rows ***")
     scols = ["student_id", "name", "department", "maths", "attendance_pct"]
     filter_data(df, df["maths"] > 80, "maths > 80", scols)
-    filter_data(df, (df["department"] == "CSE") & (df["attendance_pct"] >= 75),
-                "CSE and attendance >= 75", scols)
-    filter_data(df, (df["department"] == "ECE") | (df["maths"] > 85),
-                "ECE or maths > 85", scols)
-    filter_data(df, df["department"].isin(["CSE", "ECE"]),
-                "dept in [CSE, ECE]", scols)
+    filter_data(
+        df,
+        (df["department"] == "CSE") & (df["attendance_pct"] >= 75),
+        "CSE and attendance >= 75",
+        scols,
+    )
+    filter_data(
+        df,
+        (df["department"] == "ECE") | (df["maths"] > 85),
+        "ECE or maths > 85",
+        scols,
+    )
+    filter_data(df, df["department"].isin(["CSE", "ECE"]), "dept in [CSE, ECE]", scols)
     filter_data(df, df["maths"] > 200, "maths > 200", scols)
 
     sales = sales.copy()
@@ -245,9 +216,11 @@ def filtering_demo(df, sales):
     filter_data(sales, sales["category"] == "Furniture", "category == Furniture")
     filter_data(sales, sales["revenue"] > 100000, "revenue > 100000")
 
+
 def sort_data(df, columns, ascending):
     """Sort by one or more columns."""
     return df.sort_values(columns, ascending=ascending)
+
 
 def sorting_demo(df, n=5):
     print("\n*** Sorting Order ***")
@@ -257,17 +230,27 @@ def sorting_demo(df, n=5):
     print(f"\nLowest {n} totals:")
     print(sort_data(df, "total", True).head(n)[cols].to_string(index=False))
     print("\nSorted by dept then total:")
-    print(sort_data(df, ["department", "total"], [True, False])[["department", "name", "total"]].to_string(index=False))
+    print(
+        sort_data(df, ["department", "total"], [True, False])[
+            ["department", "name", "total"]
+        ].to_string(index=False)
+    )
+
 
 def group_summary(df, by):
     """Group the student data and show several statistics with agg()."""
-    return df.groupby(by).agg(
-        students=("student_id", "count"),
-        avg_total=("total", "mean"),
-        min_total=("total", "min"),
-        max_total=("total", "max"),
-        avg_pct=("percentage", "mean"),
-    ).round(2)
+    return (
+        df.groupby(by)
+        .agg(
+            students=("student_id", "count"),
+            avg_total=("total", "mean"),
+            min_total=("total", "min"),
+            max_total=("total", "max"),
+            avg_pct=("percentage", "mean"),
+        )
+        .round(2)
+    )
+
 
 def grouping_demo(df, sales):
     print("\n*** Group Stats ***")
@@ -279,16 +262,24 @@ def grouping_demo(df, sales):
     sales = sales.copy()
     sales["revenue"] = sales["quantity"] * sales["unit_price"]
     print("\nSales by region, category, product:")
-    sales_group = sales.groupby(["region", "category", "product"]).agg(
-        total_revenue=("revenue", "sum"),
-        avg_quantity=("quantity", "mean"),
-        orders=("order_id", "count"),
-    ).round(2)
+    sales_group = (
+        sales.groupby(["region", "category", "product"])
+        .agg(
+            total_revenue=("revenue", "sum"),
+            avg_quantity=("quantity", "mean"),
+            orders=("order_id", "count"),
+        )
+        .round(2)
+    )
     print(sales_group)
     print("\nRevenue pivot (region vs category):")
-    print(sales.pivot_table(values="revenue", index="region", columns="category",
-                            aggfunc="sum", fill_value=0))
+    print(
+        sales.pivot_table(
+            values="revenue", index="region", columns="category", aggfunc="sum", fill_value=0
+        )
+    )
     return sales_group
+
 
 def frequency_demo(df):
     print("\n*** Counts & Shares ***")
@@ -307,16 +298,27 @@ def frequency_demo(df):
     print(pd.DataFrame({"Count": g, "Percent": (g / len(df) * 100).round(1)}))
     print("Most common grade:", g.idxmax())
 
+
 def pandas_extras(df, dept_df):
     print("\n*** Series, Merge & Info ***")
     s = pd.Series(df["total"].values, index=df["name"], name="total")
     print("Totals series (top 5):\n", s.head())
     print("Best score:", s.idxmax(), "-", s.max())
 
-    remark = {"A+": "Outstanding", "A": "Excellent", "B": "Very Good",
-              "C": "Good", "D": "Average", "E": "Poor", "F": "Fail"}
+    remark = {
+        "A+": "Outstanding",
+        "A": "Excellent",
+        "B": "Very Good",
+        "C": "Good",
+        "D": "Average",
+        "E": "Poor",
+        "F": "Fail",
+    }
     df = df.copy()
     df["remark"] = df["grade"].astype(str).map(remark)
+
+    dept_df = dept_df.copy()
+    dept_df["department"] = dept_df["department"].astype("string").str.strip().str.upper()
 
     merged = df.merge(dept_df, on="department", how="left")
     print("\nMerged with dept info:")
@@ -331,6 +333,7 @@ def pandas_extras(df, dept_df):
     print("\ntail():\n", df[["name", "department", "total"]].tail().to_string(index=False))
     print("\ndescribe():\n", df[list(SUBJECTS) + ["attendance_pct"]].describe().round(2))
 
+
 def numpy_statistics(array):
     """Basic statistics, one value per column."""
     return {
@@ -342,6 +345,7 @@ def numpy_statistics(array):
         "max": array.max(axis=0),
         "percentiles 25/50/75": np.percentile(array, [25, 50, 75]),
     }
+
 
 def numpy_demo(df):
     print("\n*** Array Math (NumPy) ***")
@@ -357,7 +361,7 @@ def numpy_demo(df):
     print("Below pass mark:", marks[marks < PASS_MARK])
 
     lo, hi = marks.min(axis=0), marks.max(axis=0)
-    scaled = (marks - lo) / (hi - lo)
+    scaled = np.divide(marks - lo, hi - lo, out=np.zeros_like(marks, dtype=float), where=(hi - lo) != 0)
     print("Scaled (first 3):\n", scaled[:3].round(2))
 
     status = np.where(marks.min(axis=1) >= PASS_MARK, "Pass", "Fail")
@@ -369,6 +373,7 @@ def numpy_demo(df):
     curved = np.clip(marks + 5, 0, 100)
     print("Max after +5 grace:", curved.max())
 
+
 def student_report(df):
     """Student performance report as text."""
     if df.empty:
@@ -379,14 +384,19 @@ def student_report(df):
     out.append(f"Class average    : {df['percentage'].mean():.2f}%")
     hi = df.loc[df["percentage"].idxmax()]
     lo = df.loc[df["percentage"].idxmin()]
-    out.append(f"High / Low       : {hi['percentage']:.2f}% ({hi['name']}) / "
-               f"{lo['percentage']:.2f}% ({lo['name']})")
+    out.append(
+        f"High / Low       : {hi['percentage']:.2f}% ({hi['name']}) / "
+        f"{lo['percentage']:.2f}% ({lo['name']})"
+    )
     passed = int((df["result"] == "Pass").sum())
     out.append(f"Pass / Fail      : {passed} / {len(df) - passed}")
 
     out.append("\n[By Department]")
-    dept = df.groupby("department").agg(Students=("student_id", "count"),
-                                        Avg_Pct=("percentage", "mean")).round(2)
+    dept = (
+        df.groupby("department")
+        .agg(Students=("student_id", "count"), Avg_Pct=("percentage", "mean"))
+        .round(2)
+    )
     best_rows = df.loc[df.groupby("department")["percentage"].idxmax()]
     dept["Top_Scorer"] = best_rows.set_index("department")["name"]
     out.append(dept.to_string())
@@ -419,6 +429,7 @@ def student_report(df):
     out.append(line)
     return "\n".join(out)
 
+
 def sales_report(df):
     """Business sales report as text."""
     if df.empty:
@@ -431,35 +442,47 @@ def sales_report(df):
     by_product = df.groupby("product")["revenue"].sum()
     monthly = df.groupby("month")["revenue"].sum()
     line = "-" * 56
-    out = [line, f"SALES DIGEST ({date.today()})", line,
-           f"Orders      : {len(df)}",
-           f"Revenue     : {df['revenue'].sum():,.2f}",
-           f"Avg order   : {df['revenue'].mean():,.2f}",
-           "\n[Region]",
-           df.groupby("region")["revenue"].sum().sort_values(ascending=False).round(2).to_string(),
-           "\n[Category]",
-           df.groupby("category")["revenue"].sum().sort_values(ascending=False).round(2).to_string(),
-           "\n[By Month]",
-           monthly.round(2).to_string(),
-           f"\nTop item    : {by_product.idxmax()} ({by_product.max():,.2f})",
-           f"Lowest item : {by_product.idxmin()} ({by_product.min():,.2f})",
-           f"Peak month  : {monthly.idxmax()}", line]
+    out = [
+        line,
+        f"SALES DIGEST ({date.today()})",
+        line,
+        f"Orders      : {len(df)}",
+        f"Revenue     : {df['revenue'].sum():,.2f}",
+        f"Avg order   : {df['revenue'].mean():,.2f}",
+        "\n[Region]",
+        df.groupby("region")["revenue"].sum().sort_values(ascending=False).round(2).to_string(),
+        "\n[Category]",
+        df.groupby("category")["revenue"].sum().sort_values(ascending=False).round(2).to_string(),
+        "\n[By Month]",
+        monthly.round(2).to_string(),
+        f"\nTop item    : {by_product.idxmax()} ({by_product.max():,.2f})",
+        f"Lowest item : {by_product.idxmin()} ({by_product.min():,.2f})",
+        f"Peak month  : {monthly.idxmax()}",
+        line,
+    ]
     return "\n".join(out)
+
 
 def quality_report(name, log):
     """Data quality report as text."""
     miss = ", ".join(f"{k}={v}" for k, v in log["missing_before"].items()) or "none"
     conflicts = ", ".join(str(i) for i in log["conflicts"]) or "none"
-    return "\n".join([
-        "-" * 56, f"DATA AUDIT - {name}", "-" * 56,
-        f"Rows (in -> out) : {log['rows_before']} -> {log['rows_after']}",
-        f"Missing before   : {miss}",
-        f"Dupes removed    : {log['duplicates_removed']}",
-        f"Invalid -> NaN   : {log['invalid_flagged']}",
-        f"ID conflicts     : {conflicts} (kept first)",
-        f"Imputed          : num={log['num_strategy']} ({log['filled_numeric']}), "
-        f"text='Unknown' ({log['filled_text']})",
-        "-" * 56])
+    return "\n".join(
+        [
+            "-" * 56,
+            f"DATA AUDIT - {name}",
+            "-" * 56,
+            f"Rows (in -> out) : {log['rows_before']} -> {log['rows_after']}",
+            f"Missing before   : {miss}",
+            f"Dupes removed    : {log['duplicates_removed']}",
+            f"Invalid -> NaN   : {log['invalid_flagged']}",
+            f"ID conflicts     : {conflicts} (kept first)",
+            f"Imputed          : num={log['num_strategy']} ({log['filled_numeric']}), "
+            f"text='Unknown' ({log['filled_text']})",
+            "-" * 56,
+        ]
+    )
+
 
 def save_text(name, text):
     """Save a report to output/<name>.txt"""
@@ -467,44 +490,38 @@ def save_text(name, text):
     with open(f"{OUT_DIR}/{name}.txt", "w", encoding="utf-8") as f:
         f.write(text)
 
-def save_tables(students, sales_group):
-    """Save some report tables as csv files."""
+
+def save_tables(students, sales, sales_group):
+    """Save cleaned datasets and report tables as csv files."""
     os.makedirs(OUT_DIR, exist_ok=True)
+    students.to_csv(f"{OUT_DIR}/students_clean.csv", index=False)
+    sales.to_csv(f"{OUT_DIR}/sales_clean.csv", index=False)
     group_summary(students, "department").to_csv(f"{OUT_DIR}/department_summary.csv")
-    students.nlargest(5, "percentage")[["name", "department", "percentage", "grade"]] \
-        .to_csv(f"{OUT_DIR}/top5_students.csv", index=False)
+    students.nlargest(5, "percentage")[["name", "department", "percentage", "grade"]].to_csv(
+        f"{OUT_DIR}/top5_students.csv", index=False
+    )
     sales_group.to_csv(f"{OUT_DIR}/sales_by_region_category_product.csv")
 
-def create_data_files():
-    """Create the sample csv files (dirty, clean, and edge-case versions)."""
-    os.makedirs(DATA_DIR, exist_ok=True)
-    s = pd.DataFrame(sample_students())
-    sa = pd.DataFrame(sample_sales())
-    s.to_csv(f"{DATA_DIR}/students_dirty.csv", index=False)
-    sa.to_csv(f"{DATA_DIR}/sales_dirty.csv", index=False)
-    pd.DataFrame(sample_departments()).to_csv(f"{DATA_DIR}/departments.csv", index=False)
-
-    s_c, _ = clean_data(s, "student_id", list(SUBJECTS) + ["attendance_pct"],
-                        ["name", "department", "gender", "city"],
-                        valid_ranges={c: (0, 100) for c in SUBJECTS}, upper_cols=["department"])
-    sa_c, _ = clean_data(sa, "order_id", ["quantity", "unit_price"],
-                         ["product", "category", "region"], valid_ranges={"quantity": (0, 10**6)})
-    s_c.to_csv(f"{DATA_DIR}/students_clean.csv", index=False)
-    sa_c.to_csv(f"{DATA_DIR}/sales_clean.csv", index=False)
-
-    open(f"{DATA_DIR}/empty.csv", "w").close()
-    s.head(1).to_csv(f"{DATA_DIR}/single_row.csv", index=False)
-    pd.concat([s.head(1)] * 5).to_csv(f"{DATA_DIR}/identical_rows.csv", index=False)
 
 def main():
-    create_data_files()
-    students = load_csv(f"{DATA_DIR}/students_dirty.csv")
-    sales = load_csv(f"{DATA_DIR}/sales_dirty.csv")
-    depts = load_csv(f"{DATA_DIR}/departments.csv")
+    students = load_csv(STUDENTS_CSV)
+    sales = load_csv(SALES_CSV)
+    depts = load_csv(DEPARTMENTS_CSV)
     load_csv(f"{DATA_DIR}/no_such_file.csv")
+
     if students is None or sales is None or depts is None:
+        print("Ensure required CSV files exist in the 'data/' directory before running.")
         return
-    if not check_columns(students, ["student_id", "name", "department"] + list(SUBJECTS)):
+
+    req_students = ["student_id", "name", "department", "gender", "attendance_pct", "city"] + list(SUBJECTS)
+    req_sales = ["order_id", "product", "category", "region", "quantity", "unit_price", "order_date"]
+    req_depts = ["department", "HOD", "building"]
+
+    if not (
+        check_columns(students, req_students, "Students")
+        and check_columns(sales, req_sales, "Sales")
+        and check_columns(depts, req_depts, "Departments")
+    ):
         return
 
     show_overview(students, "Students")
@@ -513,14 +530,22 @@ def main():
     print(missing_report(students))
 
     s_clean, s_log = clean_data(
-        students, "student_id", list(SUBJECTS) + ["attendance_pct"],
+        students,
+        "student_id",
+        list(SUBJECTS) + ["attendance_pct"],
         ["name", "department", "gender", "city"],
-        valid_ranges={c: (0, 100) for c in SUBJECTS}, upper_cols=["department"])
+        valid_ranges={c: (0, 100) for c in SUBJECTS},
+        upper_cols=["department"],
+    )
     print_cleaning_summary(s_log)
 
     sales_clean, sales_log = clean_data(
-        sales, "order_id", ["quantity", "unit_price"],
-        ["product", "category", "region"], valid_ranges={"quantity": (0, 10**6)})
+        sales,
+        "order_id",
+        ["quantity", "unit_price"],
+        ["product", "category", "region"],
+        valid_ranges={"quantity": (0, 10**6)},
+    )
     print_cleaning_summary(sales_log)
 
     s_clean = assign_grades(s_clean)
@@ -540,7 +565,9 @@ def main():
     save_text("student_report", r1)
     save_text("sales_report", r2)
     save_text("quality_report", r3)
-    save_tables(s_clean, sales_group)
+    save_tables(s_clean, sales_clean, sales_group)
     print("\nDone—reports & CSVs written to 'output'.")
 
-main()
+
+if __name__ == "__main__":
+    main()
